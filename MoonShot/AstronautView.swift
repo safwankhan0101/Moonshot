@@ -8,11 +8,26 @@
 import SwiftUI
 
 struct AstronautView: View {
+    let astronaut: Astronaut
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        ScrollView{
+            Image(astronaut.id)
+                .resizable()
+                .scaledToFit()
+            
+            Text(astronaut.description)
+                .padding()
+        }
+        .navigationTitle("\(astronaut.name)")
+        .navigationBarTitleDisplayMode(.inline)
+        .background(.darkBackground)
     }
 }
 
 #Preview {
-    AstronautView()
+    let astronauts: [String: Astronaut] = Bundle.main.decode("astronauts.json")
+
+    return AstronautView(astronaut: astronauts["aldrin"]!)
+        .preferredColorScheme(.dark)
 }
